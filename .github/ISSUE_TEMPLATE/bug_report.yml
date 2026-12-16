@@ -1,0 +1,68 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start micromanager
+        2. Press n and choose ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Micromanager version
+      description: Output of `micromanager --version`.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 15.2 (Apple Silicon) / Ubuntu 24.04 x86_64
+    validations:
+      required: true
+  - type: input
+    id: tmux
+    attributes:
+      label: tmux version
+      description: Output of `tmux -V`.
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent CLI involved
+      options:
+        - Claude Code
+        - Codex
+        - Both
+        - Not agent-specific
+    validations:
+      required: true
+  - type: input
+    id: agent-version
+    attributes:
+      label: Agent CLI version
+      description: Output of `claude --version` or `codex --version`, if relevant.
+  - type: input
+    id: terminal
+    attributes:
+      label: Terminal emulator
+      placeholder: iTerm2, Alacritty, Ghostty, GNOME Terminal ...
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, or output of `tmux -L micromanager list-panes -s -t agents`. Remove anything private first.
